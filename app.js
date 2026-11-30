@@ -186,7 +186,7 @@ function fitBouquet() {
   } else {
     const top = workbench.getBoundingClientRect().top + scrollY;
     const sent = document.getElementById("sentActions");
-    const extra = sent && !sent.hidden ? sent.offsetHeight + 12 : 0; // room for the buttons above the bouquet
+    const extra = sent && !sent.hidden ? sent.offsetHeight + 18 : 0; // room for the buttons above the bouquet
     s = (innerHeight - top - 16 - extra) / 540;      // laptops: fit what's left of the height
   }
   workbench.style.setProperty("--s", Math.max(0.5, Math.min(1, s)).toFixed(3));
@@ -392,6 +392,12 @@ copyBtn.addEventListener("click", async () => {
     }
   }
   toast("Copied! Paste it in WhatsApp, Instagram or a text.");
+  // show "See what they'll see" + "Make a new bouquet" above the flowers
+  const doneLink = document.getElementById("doneLink");
+  doneLink.href = makeLink();
+  shortLink(doneLink.href).then(url => (doneLink.href = url));
+  const sent = document.getElementById("sentActions");
+  if (sent.hidden) { sent.hidden = false; fitBouquet(); }
   copyBtn.textContent = "Copied ✓";
   setTimeout(() => (copyBtn.textContent = "Copy link"), 2200);
 });

@@ -58,6 +58,8 @@ function startMusic() {
   wantPlay = true;
   $("musicBtn").hidden = false;
   controller?.play();
+  // play for one minute, then stop (they can tap the disc to play again)
+  setTimeout(() => { wantPlay = false; controller?.pause(); }, 60 * 1000);
 }
 
 async function play(b) {

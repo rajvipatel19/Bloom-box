@@ -49,13 +49,28 @@
                   <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
                   <stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/>
                 </linearGradient>
+                <!-- rose-gold trim on every edge -->
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#b8896a"/><stop offset=".3" stop-color="#f7e3cd"/>
+                  <stop offset=".55" stop-color="#c6977a"/><stop offset=".8" stop-color="#f4dcc4"/><stop offset="1" stop-color="#b3856a"/>
+                </linearGradient>
+                <!-- little water droplets, like florist cellophane -->
+                <radialGradient id="dropShine" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/>
+                  <stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+                </radialGradient>
+                <pattern id="drops" width="64" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+                  <circle cx="8" cy="10" r="2.4"/><circle cx="31" cy="6" r="1.3"/><circle cx="50" cy="19" r="3"/>
+                  <circle cx="19" cy="31" r="1.6"/><circle cx="41" cy="40" r="2.1"/><circle cx="6" cy="52" r="1.2"/>
+                  <circle cx="58" cy="57" r="1.5"/><circle cx="26" cy="62" r="2.6"/><circle cx="45" cy="70" r="1.1"/>
+                </pattern>
               </defs>
               <!-- layered sheets fanned out behind the flowers, corners folded down -->
               <g class="sheet sheet--back">
-                <g transform="rotate(-34 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="silk silk--b" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
-                <g transform="rotate(34 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="silk silk--b" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
-                <g transform="rotate(-13 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="silk silk--b" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
-                <g transform="rotate(13 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="silk silk--b" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(-34 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="drops" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="silk silk--b" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(34 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="drops" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="silk silk--b" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(-13 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="drops" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="silk silk--b" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(13 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="drops" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="silk silk--b" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
                 <g transform="rotate(-24 180 462)"><path class="paper paper--inner" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/><path class="silk silk--a" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/></g>
                 <g transform="rotate(24 180 462)"><path class="paper paper--inner" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/><path class="silk silk--b" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/></g>
               </g>
@@ -65,11 +80,11 @@
               <!-- two front sheets crossing over the stems, edges turned over -->
               <g class="sheet sheet--front">
                 <path class="paper paper--cone" d="M160 452 L200 452 L205 528 Q180 537 155 528 Z"/><path class="silk silk--a" d="M160 452 L200 452 L205 528 Q180 537 155 528 Z"/>
-                <path class="paper" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/><path class="silk silk--b" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/>
+                <path class="paper" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/><path class="silk silk--b" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/><path class="drops" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/>
                 <path class="paper-cuff" d="M66 320 L204 356 L201 373 L63 337 Z"/><path class="silk silk--a" d="M66 320 L204 356 L201 373 L63 337 Z"/>
                 <path class="paper-crease" d="M182 492 L110 342 M190 490 L160 350"/>
                 <g class="sheet-over">
-                  <path class="paper" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/><path class="silk silk--b" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/>
+                  <path class="paper" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/><path class="silk silk--b" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/><path class="drops" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/>
                   <path class="paper-cuff" d="M294 320 L156 360 L159 377 L297 337 Z"/><path class="silk silk--a" d="M294 320 L156 360 L159 377 L297 337 Z"/>
                   <path class="paper-crease" d="M178 492 L250 342 M170 492 L208 352"/>
                 </g>

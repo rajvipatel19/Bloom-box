@@ -324,8 +324,9 @@ body {
 body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 
 .toast {
-  position: absolute;
-  top: 8px; left: 50%;
+  position: fixed;               /* bottom of the screen, so it never covers buttons */
+  bottom: 22px; left: 50%;
+  z-index: 120;
   translate: -50% 0;
   white-space: nowrap;
   background: var(--ink);
@@ -717,6 +718,13 @@ body[data-step="1"]:not(.is-wrapping) .bouquet .tag-string { opacity: 0; transit
 .silk--a { fill: url(#silkA); }
 .silk--b { fill: url(#silkB); }
 .satin { fill: url(#satin); pointer-events: none; }
+/* frosted florist paper: a little see-through, rose-gold trim, water droplets */
+.wrap .paper, .wrap .paper-cuff { stroke: url(#gold); stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke; }
+.wrap .paper { fill-opacity: .9; }
+.wrap .paper--back { fill-opacity: .82; }
+.wrap .paper--cone { stroke-width: 1.6; }
+.drops { fill: url(#drops); pointer-events: none; opacity: .75; }
+#drops circle { fill: url(#dropShine); stroke: rgba(80, 60, 50, .14); stroke-width: .5; }
 .paper-cuff { fill: color-mix(in srgb, var(--wrap) 82%, #fff); }
 .paper--inner { fill: color-mix(in srgb, var(--wrap) 74%, #fff); opacity: .92; }
 .paper-crease { opacity: .04; }
