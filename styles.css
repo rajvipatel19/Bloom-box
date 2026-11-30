@@ -52,6 +52,8 @@ body {
   color: var(--cocoa);
   white-space: nowrap;
 }
+.logo-link { display: inline-flex; vertical-align: top; color: inherit; text-decoration: none; transition: transform .2s; }
+.logo-link:hover { transform: scale(1.03); }
 .logo-word { font-size: 42px; line-height: 1; margin-top: -4px; }
 .logo-top { width: 240px; height: 35px; overflow: visible; }
 .logo-bottom { width: 170px; height: 17px; margin-top: -3px; overflow: visible; }
