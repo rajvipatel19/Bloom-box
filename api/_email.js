@@ -53,7 +53,7 @@ function bouquetEmail({ from, link, siteUrl }) {
       </table>
       <p style="max-width:520px;margin:18px auto 0;font:400 12px/1.5 ${sans};color:#8a7a6a;text-align:center;">
         Sent with Bloom Box because ${name} entered your email address.<br>
-        Button not working? Copy this link: <a href="${url}" style="color:#8a5a3c;word-break:break-all;">${url}</a>
+        Button not working? <a href="${url}" style="color:#8a5a3c;word-break:break-all;">${url.length > 60 ? "Open your bouquet here" : url}</a>
       </p>
     </td></tr>
   </table>

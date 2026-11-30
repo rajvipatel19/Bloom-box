@@ -185,7 +185,9 @@ function fitBouquet() {
     s = Math.min(1, (innerWidth - 32) / 360);       // phones: fit the width, page scrolls
   } else {
     const top = workbench.getBoundingClientRect().top + scrollY;
-    s = (innerHeight - top - 16) / 540;              // laptops: fit what's left of the height
+    const sent = document.getElementById("sentActions");
+    const extra = sent && !sent.hidden ? sent.offsetHeight + 12 : 0; // room for the buttons above the bouquet
+    s = (innerHeight - top - 16 - extra) / 540;      // laptops: fit what's left of the height
   }
   workbench.style.setProperty("--s", Math.max(0.5, Math.min(1, s)).toFixed(3));
 }
@@ -247,6 +249,7 @@ function goStep(n) {
   if (n > 2 && !check(noteProblems())) n = Math.min(n, 2);
   faces.forEach(f => (f.hidden = f.dataset.step !== String(n)));
   doneFace.hidden = true;
+  document.getElementById("sentActions").hidden = true;
   stepDots.forEach((d, i) => d.classList.toggle("is-on", i === n - 1));
   document.body.dataset.step = n;           // hides the flower picker after step 1
   fitBouquet();
@@ -465,9 +468,10 @@ form.addEventListener("submit", async e => {
   document.getElementById("doneText").textContent = message;
   const doneLink = document.getElementById("doneLink");
   doneLink.href = link;
-  doneLink.hidden = false;
   faces.forEach(f => (f.hidden = true));
   doneFace.hidden = false;
+  document.getElementById("sentActions").hidden = false;
+  fitBouquet();
 });
 
 // start fresh: back to the empty home page

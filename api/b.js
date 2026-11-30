@@ -1,6 +1,6 @@
 // GET /b/:id — the short link. Shows a preview card to WhatsApp/iMessage etc.,
 // then sends the visitor on to the real bouquet page.
-const { redis, decode, ID_RE, siteUrl } = require("./_store");
+const { loadBouquet, decode, ID_RE, siteUrl } = require("./_store");
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
   const site = siteUrl(req);
   let code = null;
   if (ID_RE.test(id)) {
-    try { code = await redis("GET", `b:${id}`); } catch (err) { console.error("lookup failed", err.message); }
+    try { code = await loadBouquet(id); } catch (err) { console.error("lookup failed", err.message); }
   }
   const data = code && decode(code);
   if (!data) {
