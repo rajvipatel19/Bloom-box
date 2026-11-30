@@ -420,6 +420,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 .face-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .face-nav .send-btn { flex: 1; }
 .tag-face--done { text-align: center; padding: 12px 0 4px; }
+.tag-face--done .new-btn { display: block; margin: 16px auto 0; }
 .done-title { font-family: var(--serif); font-size: 24px; font-weight: 600; }
 .done-text { font-size: 13px; color: var(--muted); line-height: 1.45; }
 

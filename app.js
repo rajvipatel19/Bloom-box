@@ -345,22 +345,47 @@ function makeLink() {
     stems: b.stems.map(st => [st.f, st.s, Math.round(st.r * 10) / 10]),
     ...(song && { song }),
   });
-  return new URL(`view.html#${code}`, location.href).href;
+  // on Vercel, always share the main address (not a one-off deploy address, which strangers can't open)
+  const base = location.hostname.endsWith(".vercel.app") ? "https://bloombox-eight.vercel.app/" : location.href;
+  return new URL(`view.html#${code}`, base).href;
 }
 
-// ---- step 3a: copy the link to share anywhere ----
+// ---- short links: the bouquet is saved on the server and shared as /b/abc1234 ----
+// Falls back to the long link if saving isn't possible (e.g. running on this computer).
+const shortCache = new Map();
+function shortLink(long) {
+  if (!shortCache.has(long)) {
+    const code = long.slice(long.indexOf("#") + 1);
+    const p = fetch("api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code }) })
+      .then(r => (r.ok ? r.json() : Promise.reject()))
+      .then(d => d.url || long)
+      .catch(() => { shortCache.delete(long); return long; });
+    shortCache.set(long, p);
+  }
+  return shortCache.get(long);
+}
+
+// ---- step 3a: copy a one-line message to share anywhere ----
 const copyBtn = document.getElementById("copyBtn");
 copyBtn.addEventListener("click", async () => {
   if (!check(noteProblems())) return goStep(2);
-  const link = makeLink();
+  const from = fromEl.value.trim();
+  const text = shortLink(makeLink()).then(url => `${from} sent you flowers 💐 ${url}`);
+  copyBtn.textContent = "Copying…";
   try {
-    await navigator.clipboard.writeText(link);
+    // passing the promise keeps Safari happy while the short link is being made
+    await navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then(t => new Blob([t], { type: "text/plain" })) })]);
   } catch {
-    // older browsers: copy through a hidden text box
-    const t = Object.assign(document.createElement("textarea"), { value: link });
-    document.body.append(t); t.select(); document.execCommand("copy"); t.remove();
+    const t = await text;
+    try {
+      await navigator.clipboard.writeText(t);
+    } catch {
+      // older browsers: copy through a hidden text box
+      const box = Object.assign(document.createElement("textarea"), { value: t });
+      document.body.append(box); box.select(); document.execCommand("copy"); box.remove();
+    }
   }
-  toast("Link copied! Paste it in WhatsApp, Instagram or a text.");
+  toast("Copied! Paste it in WhatsApp, Instagram or a text.");
   copyBtn.textContent = "Copied ✓";
   setTimeout(() => (copyBtn.textContent = "Copy link"), 2200);
 });
@@ -417,7 +442,7 @@ form.addEventListener("submit", async e => {
     const r = await fetch("api/send", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ to, from, link }),
+      body: JSON.stringify({ to, from, link: await shortLink(link) }),
     });
     if (r.status === 404) {
       // running on this computer without the email server: show the link instead
@@ -445,8 +470,9 @@ form.addEventListener("submit", async e => {
   doneFace.hidden = false;
 });
 
+// start fresh: back to the empty home page
 document.getElementById("editBtn").addEventListener("click", () => {
-  goStep(1);
+  location.href = location.pathname;
 });
 
 // handwritten name labels that show on hover

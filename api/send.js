@@ -4,7 +4,7 @@
 // Settings needed on the host (never put these in the code):
 //   BREVO_API_KEY  — from brevo.com → SMTP & API → API keys
 //   SENDER_EMAIL   — the Gmail address you verified in Brevo
-//   SITE_URL       — the site's address, e.g. https://petal-post.vercel.app
+//   SITE_URL       — the site's address, e.g. https://bloombox-eight.vercel.app
 
 const { bouquetEmail } = require("./_email");
 
@@ -28,7 +28,8 @@ module.exports = async (req, res) => {
   if (!EMAIL_RE.test(to) || to.length > 120) return res.status(400).json({ error: "That email doesn't look right." });
   if (!from) return res.status(400).json({ error: "Add your name." });
   // only send links to our own bouquet page, so this can't be used to email random links
-  if (!link.startsWith(`${SITE_URL}/view.html#`) || link.length > 4000) {
+  const isShort = new RegExp(`^${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/b/[A-Za-z0-9]{7}$`).test(link);
+  if (!(isShort || link.startsWith(`${SITE_URL}/view.html#`)) || link.length > 4000) {
     return res.status(400).json({ error: "That bouquet link isn't valid." });
   }
 
