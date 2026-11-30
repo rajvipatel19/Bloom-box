@@ -28,11 +28,14 @@ body.view {
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(59, 47, 39, .16);
   opacity: 0;
-  transition: top 1s cubic-bezier(.6, 0, .2, 1), translate 1s cubic-bezier(.6, 0, .2, 1),
-              font-size 1s cubic-bezier(.6, 0, .2, 1), opacity .9s ease, padding 1s;
+  /* only fade + gentle scale: no size/position animation, so the text never re-wraps mid-move (smooth on phones) */
+  transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1);
+  will-change: opacity, transform;
 }
 .intro span { color: var(--accent); font-style: italic; }
-.intro.is-in { opacity: 1; }
+.intro.is-in { opacity: 1; transform: none; }
+.intro.is-leaving { opacity: 0; transform: scale(.96); }
 .intro.is-up {
   top: 16px;
   translate: -50% 0;

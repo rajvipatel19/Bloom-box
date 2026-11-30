@@ -65,7 +65,7 @@ async function play(b) {
   const alive = () => id === run;
 
   // reset to the starting state
-  $("intro").classList.remove("is-in", "is-up");
+  $("intro").classList.remove("is-in", "is-up", "is-leaving");
   bouquetEl.classList.remove("has-wrap");
   sceneEl.classList.remove("is-open");
   $("post").classList.remove("is-in");
@@ -85,15 +85,19 @@ async function play(b) {
   if (!opened) {                              //    first time: wait for the Open tap (lets music play)
     await new Promise(r => $("openBtn").addEventListener("click", r, { once: true }));
     opened = true;
-    $("openBtn").hidden = true;
     startMusic();
-    await wait(400);
   } else {
     await wait(2600);
   }
   if (!alive()) return;
-  $("intro").classList.add("is-up");          //    …then it floats to the top
-  await wait(700); if (!alive()) return;
+  // …then it fades out and comes back small at the top (a crossfade stays smooth on phones)
+  $("intro").classList.add("is-leaving");
+  await wait(450); if (!alive()) return;
+  $("openBtn").hidden = true;
+  $("intro").classList.add("is-up");
+  $("intro").offsetWidth;                     //    apply the new spot before fading back in
+  $("intro").classList.remove("is-leaving");
+  await wait(500); if (!alive()) return;
   bouquetEl.classList.add("has-wrap");        // 2. wrapper slides up
   await wait(700);
 

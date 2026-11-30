@@ -276,11 +276,14 @@ const toShareBtn = document.getElementById("toShareBtn");
 const pickBtn = document.getElementById("pickBtn");
 // a few love songs (R&B + country) for "Choose for me"
 const PICKS = [
-  ["track/1Q7EgiMOuwDcB0PJC6AzON", "Best Part · Daniel Caesar, H.E.R."],
-  ["track/3trS6e40JCVUOpPVt5OdHj", "Adorn · Miguel"],
-  ["track/2nGFzvICaeEWjIrBrL2RAx", "Put Your Records On · Corinne Bailey Rae"],
-  ["track/3fqwjXwUGN6vbzIwvyFMhx", "Tennessee Whiskey · Chris Stapleton"],
-  ["track/5kNe7PE09d6Kvw5pAsx23n", "Die A Happy Man · Thomas Rhett"],
+  ["track/6shRGWCtBUOPFLFTTqXZIC", "Upside Down · Jack Johnson"],
+  ["track/4KqBoq7MoDJeVsvUHTjXCM", "Sweet Pea · Amos Lee"],
+  ["track/60ZGteAEtPCnGE6zevgUcd", "Mountain Sound · Of Monsters and Men"],
+  ["track/7yq4Qj7cqayVTp3FF9CWbm", "Riptide · Vance Joy"],
+  ["track/14AyWf6y7KlWWLfAjdKMKI", "Ophelia · The Lumineers"],
+  ["track/44stBEuK7DXOyfoyuNndpn", "Stolen Dance · Milky Chance"],
+  ["track/41yIvlFgvGwxq8qTqAR7eG", "Bloom · The Paper Kites"],
+  ["track/0W4Kpfp1w2xkY3PrV714B7", "Ho Hey · The Lumineers"],
 ];
 let pickQueue = [];
 let song = ""; // e.g. "track/4uLU6hMCjMI75M1A2tKUQC"
