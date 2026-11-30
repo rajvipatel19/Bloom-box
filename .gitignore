@@ -1,0 +1,9 @@
+email-preview.html
+.vercel
+.env*
+node_modules
+.DS_Store
+images/raw/
+logo-options.html
+teaser-render.html
+.claude/

@@ -1,0 +1,184 @@
+/* Receiver page — builds on styles.css (mat, wrapper, flower styles) */
+
+body.view {
+  height: 100vh;
+  overflow: hidden;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* ---- 1. opening line: big in the middle, then floats up ---- */
+.intro {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 80;
+  width: max-content;
+  max-width: 90vw;
+  padding: 18px 34px;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1.15;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(59, 47, 39, .16);
+  opacity: 0;
+  transition: top 1s cubic-bezier(.6, 0, .2, 1), translate 1s cubic-bezier(.6, 0, .2, 1),
+              font-size 1s cubic-bezier(.6, 0, .2, 1), opacity .9s ease, padding 1s;
+}
+.intro span { color: var(--accent); font-style: italic; }
+.intro.is-in { opacity: 1; }
+.intro.is-up {
+  top: 16px;
+  translate: -50% 0;
+  font-size: clamp(18px, 2.2vw, 24px);
+  padding: 8px 22px;
+}
+.intro.is-up br { display: none; }
+
+/* ---- 2. bouquet ---- */
+.scene {
+  --s: .8;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  margin-top: 40px;
+  translate: calc(var(--card-w) / 2) 0; /* bouquet centered until the card opens */
+  transition: translate 1s cubic-bezier(.6, 0, .2, 1);
+  --card-w: 300px;
+}
+.scene.is-open { translate: 0 0; }
+.bouquet-fit {
+  width: calc(360px * var(--s));
+  height: calc(540px * var(--s));
+}
+.bouquet {
+  position: relative;
+  width: 360px;
+  height: 540px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+
+/* wrapper slides up first */
+.view .wrap {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity .7s ease, translate .9s cubic-bezier(.2, .9, .3, 1.1);
+}
+.view .bouquet.has-wrap .wrap { opacity: 1; translate: 0 0; }
+
+/* each flower rises into the wrapper, one by one */
+.view .placed {
+  cursor: default;
+  animation: none;
+  opacity: 0;
+  translate: -50% 70px;
+  transition: opacity .5s ease, translate .9s cubic-bezier(.2, .9, .3, 1.15);
+}
+.view .placed.is-in { opacity: 1; translate: -50% 0; }
+
+/* ---- 3. wax-sealed envelope beside the bouquet ---- */
+.post {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  width: var(--card-w);
+  height: 196px;
+  margin-bottom: calc(40px * var(--s));
+  opacity: 0;
+  translate: 0 30px;
+  rotate: 2deg;
+  transition: opacity .6s ease, translate .8s cubic-bezier(.2, .9, .3, 1.1), height .8s cubic-bezier(.5, 0, .2, 1);
+}
+.post.is-in { opacity: 1; translate: 0 0; }
+.view .tag-string { display: none; }   /* the envelope isn't tied on */
+
+/* ---- after ---- */
+.view-actions {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 18px;
+  padding: 8px 18px;
+  font-size: 13px;
+  background: var(--card);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(59, 47, 39, .12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.view-actions.is-in { opacity: 1; pointer-events: auto; }
+
+.broken {
+  max-width: 420px;
+  padding: 28px;
+  text-align: center;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(59, 47, 39, .14);
+  line-height: 1.5;
+}
+.broken-title { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+.broken a { color: var(--accent); }
+
+/* ---- phones: card sits under the bouquet ---- */
+@media (max-width: 760px) {
+  body.view { overflow-y: auto; height: auto; min-height: 100vh; padding: 70px 0 70px; }
+  .scene { flex-direction: column; align-items: center; translate: 0 0; gap: 0; margin-top: 0; }
+  .post { margin: 10px 0 0; rotate: 0deg; }
+  .view-actions { position: static; translate: none; margin: 20px auto 0; width: fit-content; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro, .scene, .view .wrap, .view .placed, .post { transition-duration: .01s !important; transition-delay: 0s !important; }
+}
+
+/* take ribbon colour from the link (set on :root), not the builder default */
+.view .bouquet { --ribbon: inherit; }
+:root { --ribbon: #87563e; }
+
+/* ---- "Open" button on the first line (the tap lets music play) ---- */
+.open-btn {
+  display: block;
+  margin: 16px auto 0;
+  padding: 10px 30px;
+  font: 500 16px var(--sans);
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity .4s ease, translate .2s;
+}
+.open-btn:hover { translate: 0 -1px; }
+.intro.is-up .open-btn, .open-btn[hidden] { display: none; }
+
+/* ---- background music ---- */
+.bg-player { position: fixed; right: 0; bottom: 0; width: 300px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
+.music-btn {
+  position: fixed;
+  right: 18px; bottom: 16px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(74, 51, 40, .18);
+  cursor: pointer;
+}
+.music-btn svg { width: 28px; height: 28px; fill: none; stroke: var(--cocoa); stroke-width: 1.6; stroke-linecap: round; animation: spin 3s linear infinite; }
+.music-btn.is-paused svg { animation-play-state: paused; opacity: .55; }
+.music-btn[hidden] { display: none; }

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom Box</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&family=Caveat:wght@600&family=Courier+Prime&family=Berkshire+Swash&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..900,100,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-step="1">
+  <header class="brand">
+    <h1 class="logo">Bloom Box</h1>
+  </header>
+
+  <main class="studio">
+    <!-- 1. Pick flowers -->
+    <section class="picker" aria-label="Choose your stems">
+      <div class="doodle" aria-hidden="true">
+        <span class="doodle-text">drag me!</span>
+        <svg class="doodle-arrow" viewBox="0 0 120 90" fill="none">
+          <path d="M8 14 C 40 4, 78 10, 88 34 C 96 54, 80 66, 66 56 C 54 47, 70 30, 92 44 C 104 52, 108 64, 106 80" />
+          <path d="M96 72 L106 82 L113 69" />
+        </svg>
+      </div>
+      <ul class="stem-row">
+          <li class="stem" tabindex="0" data-flower="rose" style="--d:0s" role="button" aria-label="Rose"><img class="stem-img" src="images/rose.webp" alt="" draggable="false"></li>
+          <li class="stem" tabindex="0" data-flower="sunflower" style="--d:0.6s" role="button" aria-label="Sunflower"><img class="stem-img" src="images/sunflower.webp" alt="" draggable="false"></li>
+          <li class="stem" tabindex="0" data-flower="lily" style="--d:1.2s" role="button" aria-label="Lily"><img class="stem-img" src="images/lily.webp" alt="" draggable="false"></li>
+          <li class="stem" tabindex="0" data-flower="white-rose" style="--d:0.3s" role="button" aria-label="White rose"><img class="stem-img" src="images/white-rose.webp" alt="" draggable="false"></li>
+      </ul>
+      <ul class="stem-row">
+          <li class="stem" tabindex="0" data-flower="babys-breath" style="--d:0.9s" role="button" aria-label="Baby's breath"><img class="stem-img" src="images/babys-breath.webp" alt="" draggable="false"></li>
+          <li class="stem" tabindex="0" data-flower="eucalyptus" style="--d:0.2s" role="button" aria-label="Eucalyptus"><img class="stem-img" src="images/eucalyptus.webp" alt="" draggable="false"></li>
+          <li class="stem" tabindex="0" data-flower="lavender" style="--d:1.4s" role="button" aria-label="Lavender"><img class="stem-img" src="images/lavender.webp" alt="" draggable="false"></li>
+          <li class="stem" tabindex="0" data-flower="fern" style="--d:0.7s" role="button" aria-label="Fern"><img class="stem-img" src="images/fern.webp" alt="" draggable="false"></li>
+      </ul>
+    </section>
+
+    <!-- 2. Workbench: controls | bouquet | gift tag -->
+    <section class="workbench">
+      <aside class="controls">
+        <div class="swatches" role="group" aria-label="Wrapper colour">
+          <button class="swatch is-active" type="button" style="--c:#efe3d3" data-ribbon="#87563e" aria-label="Cream" title="Cream"></button>
+          <button class="swatch" type="button" style="--c:#ecc8cc" data-ribbon="#9e3b4a" aria-label="Blush" title="Blush"></button>
+          <button class="swatch" type="button" style="--c:#c7b5d3" data-ribbon="#5c3d6e" aria-label="Lilac" title="Lilac"></button>
+          <button class="swatch" type="button" style="--c:#5a3b31" data-ribbon="#e8c4a8" aria-label="Cocoa" title="Cocoa"></button>
+          <button class="swatch" type="button" style="--c:#faf8f4" data-ribbon="#b3262e" aria-label="White" title="White"></button>
+          <button class="swatch" type="button" style="--c:#c9d4bf" data-ribbon="#c97f8a" aria-label="Sage" title="Sage"></button>
+          <button class="swatch" type="button" style="--c:#c4ad91" data-ribbon="#e9b8bd" aria-label="Kraft" title="Kraft"></button>
+          <button class="swatch" type="button" style="--c:#141212" data-ribbon="#d9b98c" aria-label="Black" title="Black"></button>
+        </div>
+      </aside>
+
+      <div class="stage" aria-label="Your bouquet">
+        <div class="bouquet-fit" id="bouquetFit">
+          <div class="bouquet" id="bouquet">
+            <!-- paper behind the flowers -->
+            <svg class="wrap wrap--back" viewBox="0 0 360 540" aria-hidden="true">
+              <defs>
+                <linearGradient id="silkA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".42"/>
+                  <stop offset=".33" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".12"/>
+                  <stop offset=".7" stop-color="#fff" stop-opacity=".3"/><stop offset=".84" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#000" stop-opacity=".1"/>
+                </linearGradient>
+                <linearGradient id="silkB" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#000" stop-opacity=".08"/><stop offset=".25" stop-color="#fff" stop-opacity=".36"/>
+                  <stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".26"/>
+                  <stop offset=".78" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/>
+                </linearGradient>
+                <linearGradient id="satin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/>
+                </linearGradient>
+              </defs>
+              <!-- layered sheets fanned out behind the flowers, corners folded down -->
+              <g class="sheet sheet--back">
+                <g transform="rotate(-34 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="silk silk--b" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(34 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="silk silk--b" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(-13 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="silk silk--b" d="M112 196 Q110 176 130 172 L198 172 L122 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(13 180 462)"><path class="paper paper--back" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="silk silk--a" d="M170 470 L112 196 Q110 176 130 172 L230 172 Q250 176 248 196 L190 470 Z"/><path class="paper-cuff" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="silk silk--b" d="M248 196 Q250 176 230 172 L162 172 L238 252 Z"/><path class="paper-crease" d="M180 466 L180 186"/></g>
+                <g transform="rotate(-24 180 462)"><path class="paper paper--inner" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/><path class="silk silk--a" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/></g>
+                <g transform="rotate(24 180 462)"><path class="paper paper--inner" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/><path class="silk silk--b" d="M172 470 L128 214 Q127 198 143 195 L217 195 Q233 198 232 214 L188 470 Z"/></g>
+              </g>
+            </svg>
+            <div class="bouquet-flowers" id="flowers"></div>
+            <!-- paper + ribbon in front, hides the stems -->
+            <svg class="wrap wrap--front" viewBox="0 0 360 540" aria-hidden="true">
+              <!-- two front sheets crossing over the stems, edges turned over -->
+              <g class="sheet sheet--front">
+                <path class="paper paper--cone" d="M160 452 L200 452 L205 528 Q180 537 155 528 Z"/><path class="silk silk--a" d="M160 452 L200 452 L205 528 Q180 537 155 528 Z"/>
+                <path class="paper" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/><path class="silk silk--b" d="M164 500 L58 336 Q54 324 66 320 L204 356 L198 500 Z"/>
+                <path class="paper-cuff" d="M66 320 L204 356 L201 373 L63 337 Z"/><path class="silk silk--a" d="M66 320 L204 356 L201 373 L63 337 Z"/>
+                <path class="paper-crease" d="M182 492 L110 342 M190 490 L160 350"/>
+                <g class="sheet-over">
+                  <path class="paper" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/><path class="silk silk--b" d="M196 500 L302 336 Q306 324 294 320 L156 360 L162 500 Z"/>
+                  <path class="paper-cuff" d="M294 320 L156 360 L159 377 L297 337 Z"/><path class="silk silk--a" d="M294 320 L156 360 L159 377 L297 337 Z"/>
+                  <path class="paper-crease" d="M178 492 L250 342 M170 492 L208 352"/>
+                </g>
+              </g>
+              <!-- satin ribbon tied at the waist -->
+              <g class="rib rib--band"><path class="ribbon" d="M157 449 Q180 457 203 449 L204 468 Q180 476 156 468 Z"/><path class="satin" d="M157 449 Q180 457 203 449 L204 468 Q180 476 156 468 Z"/><path class="ribbon-shine" d="M161 455 Q180 462 199 455"/></g>
+              <g class="rib rib--tails"><path class="ribbon" d="M174 466 C164 494 140 512 146 538 L158 532 C154 512 176 494 182 468 Z M186 466 C198 494 224 506 214 536 L203 528 C206 510 186 494 178 468 Z"/><path class="satin" d="M174 466 C164 494 140 512 146 538 L158 532 C154 512 176 494 182 468 Z M186 466 C198 494 224 506 214 536 L203 528 C206 510 186 494 178 468 Z"/></g>
+              <g class="rib rib--bow"><path class="ribbon" d="M178 458 C140 410 94 426 106 456 C114 476 152 474 178 464 Z M182 458 C220 410 266 426 254 456 C246 476 208 474 182 464 Z"/><path class="satin" d="M178 458 C140 410 94 426 106 456 C114 476 152 474 178 464 Z M182 458 C220 410 266 426 254 456 C246 476 208 474 182 464 Z"/><path class="ribbon-shade" d="M176 459 C150 432 120 440 124 456 C128 468 154 467 176 462 Z M184 459 C210 432 240 440 236 456 C232 468 206 467 184 462 Z"/><path class="ribbon-shine" d="M150 430 C134 428 118 436 114 448 M210 430 C226 428 242 436 246 448"/><rect class="ribbon" x="169" y="450" width="22" height="18" rx="7"/><rect class="ribbon-shade" x="169" y="450" width="22" height="18" rx="7" opacity=".45"/></g>
+              <!-- string from the bow out to the gift tag -->
+              <path class="tag-string" d="M222 458 C 270 470, 300 430, 372 440"/>
+            </svg>
+            <p class="empty-hint" id="emptyHint">Make a little magic here</p>
+          </div>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+      </div>
+
+      <!-- 3. Note as a gift tag -->
+      <form class="tag" id="noteForm" novalidate autocomplete="off">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <ol class="steps" aria-label="Steps">
+          <li class="is-on">Flowers</li><li>Note</li><li>Share</li>
+        </ol>
+
+        <!-- step 1: flowers + wrapper (picked on the page) -->
+        <div class="tag-face" data-step="1">
+          <button class="send-btn" id="toNoteBtn" type="button">Let's wrap it</button>
+        </div>
+
+        <!-- step 2: a little letter + optional song -->
+        <div class="tag-face letter" data-step="2" hidden>
+          <!-- pressed, dried flowers taped to the corner -->
+          <div class="dried" aria-hidden="true">
+            <img src="images/lavender.webp" alt="">
+            <img src="images/babys-breath.webp" alt="">
+            <span class="washi"></span>
+          </div>
+          <label class="letter-line"><span class="letter-label">Dear</span>
+            <input id="dearName" type="text" placeholder="their name" maxlength="40" autocomplete="off"><span class="letter-comma">,</span>
+          </label>
+          <textarea id="noteText" rows="4" placeholder="Write something they can keep…" aria-label="Your note" maxlength="300"></textarea>
+          <span class="note-count" id="noteCount">0 / 300</span>
+          <label class="letter-sign"><span class="letter-label">With love,</span>
+            <input id="fromName" type="text" placeholder="your name" maxlength="40">
+          </label>
+
+          <div class="soundtrack" id="soundtrack">
+            <span class="disc" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M7.5 9.2a5 5 0 0 1 2.3-2.4M16.5 14.8a5 5 0 0 1-2.3 2.4"/></svg>
+            </span>
+            <label class="soundtrack-text">
+              <span class="soundtrack-title">Our little song <em>optional</em></span>
+              <input id="songLink" type="url" placeholder="Paste a Spotify link" autocomplete="off" maxlength="300">
+            </label>
+          </div>
+          <div class="song-pick">
+            <button class="pick-btn" id="pickBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c2 0 3.2 1 4.5 3l1.5 2.5c1.2 2 2.4 3 4.5 3H20M4 17h3.5c1.4 0 2.4-.5 3.3-1.6M14.6 8.6c.9-1.1 1.9-1.6 3.4-1.6H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg>
+              <span id="pickLabel">Choose for me</span>
+            </button>
+            <span class="song-help" id="songHelp" hidden></span>
+          </div>
+          <div class="song-preview" id="songPreview" hidden></div>
+
+          <div class="face-nav">
+            <button class="link-btn" type="button" data-go="1">Back</button>
+            <button class="send-btn" id="toShareBtn" type="button">Continue to sharing ♡</button>
+          </div>
+        </div>
+
+        <!-- step 3: share -->
+        <div class="tag-face" data-step="3" hidden>
+          <label class="tag-line">To
+            <input id="toEmail" type="email" placeholder="their@email.com" autocomplete="off" maxlength="120">
+          </label>
+          <button class="send-btn" id="sendBtn" type="submit">Send by email</button>
+          <p class="or" aria-hidden="true">or</p>
+          <button class="copy-btn" id="copyBtn" type="button">Copy link</button>
+          <div class="face-nav">
+            <button class="link-btn" type="button" data-go="2">Back</button>
+          </div>
+        </div>
+        <div class="tag-face tag-face--done" hidden>
+          <p class="done-title" id="doneTitle">Sent!</p>
+          <p class="done-text" id="doneText"></p>
+          <a class="link-btn" id="doneLink" href="#" target="_blank" rel="noopener" hidden>See what they'll see</a>
+          <button class="link-btn" id="editBtn" type="button">Send another</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <!-- shown while sending: the letter goes in, the flap closes, wax seal pressed on -->
+  <div class="seal-scene" id="sealScene" hidden>
+    <div class="env" id="sendEnv">
+        <div class="env-back"></div>
+        <div class="env-slot"><div class="env-letter">
+          <p class="letter-dear" id="sealDear">Dear you,</p>
+          <p class="letter-body" id="sealNote"></p>
+        </div></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <img class="env-sprig" src="images/lavender.webp" alt="">
+        <div class="env-seal" aria-hidden="true"><span class="seal-half seal-half--l"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(180 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(240 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(300 12 12)"/></svg></span><span class="seal-half seal-half--r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(180 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(240 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.6" transform="rotate(300 12 12)"/></svg></span></div>
+      </div>
+    <p class="seal-caption" id="sealCaption">Sealed with love…</p>
+  </div>
+
+  <script src="bouquet-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
