@@ -7,3 +7,5 @@ create table if not exists public.bouquets (
 );
 -- Lock it: only the Bloom Box server (secret key) can read or write. No one else.
 alter table public.bouquets enable row level security;
+-- Newer Supabase projects don't give the server access to new tables automatically:
+grant select, insert on table public.bouquets to service_role;

@@ -29,7 +29,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 // fit the bouquet to the screen height
 function fit() {
   const s = innerWidth <= 760
-    ? Math.min(1, (innerWidth - 40) / 360)
+    ? Math.min(1, (innerWidth - 40) / 360, Math.max(0.6, (innerHeight - 290) / 540)) // phones: leave room for the card
     : Math.min(1, Math.max(0.5, (innerHeight - 130) / 540));
   sceneEl.style.setProperty("--s", s.toFixed(3));
 }

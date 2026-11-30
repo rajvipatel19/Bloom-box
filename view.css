@@ -134,9 +134,10 @@ body.view {
 
 /* ---- phones: card sits under the bouquet ---- */
 @media (max-width: 760px) {
-  body.view { overflow-y: auto; height: auto; min-height: 100vh; padding: 70px 0 70px; }
-  .scene { flex-direction: column; align-items: center; translate: 0 0; gap: 0; margin-top: 0; }
-  .post { margin: 10px 0 0; rotate: 0deg; }
+  body.view { overflow-y: auto; height: auto; min-height: 100vh; padding: 52px 0 70px; }
+  /* pull the bouquet up into the empty space above short stems, so the card shows on the first screen */
+  .scene { flex-direction: column; align-items: center; translate: 0 0; gap: 0; margin-top: calc(-70px * var(--s, 1)); }
+  .post { margin: -6px 0 0; rotate: 0deg; }
   .view-actions { position: static; translate: none; margin: 20px auto 0; width: fit-content; }
 }
 
