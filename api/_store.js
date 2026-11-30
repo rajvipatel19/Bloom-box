@@ -1,6 +1,7 @@
 // Saves bouquets in Supabase (table "bouquets") so links can be short.
 // Settings on Vercel (never in the code): SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
-const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+// accepts the plain project URL or the Data API one (ending in /rest/v1)
+const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
 
 function sb(path, init = {}) {
