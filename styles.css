@@ -20,7 +20,7 @@
   --hand: "Caveat", "Comic Sans MS", cursive;
   --display: "Fraunces", var(--serif);
   --type: "Courier Prime", "Courier New", monospace;
-  --stem-h: clamp(100px, 24vh, 260px); /* flower size follows screen height */
+  --stem-h: clamp(100px, 21.5vh, 260px); /* flower size follows screen height */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,7 +40,7 @@ body {
 }
 
 /* ---------- Bloom Box logo: Playball script with bow and flower ---------- */
-:root { --brand-h: 76px; }
+:root { --brand-h: 77px; }
 .brand { height: var(--brand-h); text-align: center; }
 .logo {
   display: inline-flex;
@@ -52,7 +52,7 @@ body {
   color: var(--cocoa);
   white-space: nowrap;
 }
-.logo-word { font-size: 44px; line-height: 1; margin-top: -12px; }
+.logo-word { font-size: 42px; line-height: 1; margin-top: -4px; }
 .logo-top { width: 240px; height: 35px; overflow: visible; }
 .logo-bottom { width: 170px; height: 17px; margin-top: -3px; overflow: visible; }
 .logo-line { fill: none; stroke: var(--cocoa); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -70,7 +70,7 @@ body {
 }
 
 /* ---------- 1. Flower picker ---------- */
-.picker { position: relative; width: 100%; padding: 0 130px; }
+.picker { position: relative; width: 100%; padding: 32px 130px 0; }
 .stem-row {
   list-style: none;
   display: grid;
